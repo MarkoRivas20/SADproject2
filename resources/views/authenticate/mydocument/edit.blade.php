@@ -8,15 +8,23 @@
 
 @section('content')
 
-<div class="card">
+<div class="card">  
     <div class="card-body">
         {!! Form::model($mydocument, ['route' => ['authenticate.mydocument.update', $mydocument], 'method' => 'put']) !!}
 
+            <div class="d-none">
+                {!! Form::text('folder_id', $folder->id ) !!}
+            </div>
             <div class="form-group">
 
                 <label>Nombre</label>
                 <input class="form-control" type="text" value="{{$mydocument->name}}" disabled>
 
+            </div>
+
+            <div class="form-group">
+                {!! Form::label('folder_id', 'Carpeta') !!}
+                {!! Form::select('folder_id', $folders, $folder->id, ['class' => 'form-control', 'placeholder' => 'Mover a...']) !!}
             </div>
 
             <h5>Compartir con:</h5>

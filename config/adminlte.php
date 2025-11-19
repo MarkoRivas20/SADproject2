@@ -150,8 +150,8 @@ return [
 
     'layout_topnav' => null,
     'layout_boxed' => null,
-    'layout_fixed_sidebar' => null,
-    'layout_fixed_navbar' => null,
+    'layout_fixed_sidebar' => true,
+    'layout_fixed_navbar' => true,
     'layout_fixed_footer' => null,
     'layout_dark_mode' => null,
 
@@ -255,7 +255,7 @@ return [
     'use_route_url' => false,
     'dashboard_url' => 'auth',
     'logout_url' => 'logout',
-    'login_url' => '',
+    'login_url' => 'login',
     'register_url' => 'register',
     'password_reset_url' => 'password/reset',
     'password_email_url' => 'password/email',
@@ -321,10 +321,13 @@ return [
             'submenu' => [
                 [
                     'text' => 'Mis Documentos',
-                    'route'  => 'authenticate.mydocument.index',
+                    'route'  => 'authenticate.folder.index',
                     'icon' => 'fas fa-book',
-                    'active' => ['auth/mydocument*'],
-                    'can' => 'authenticate.mydocument.index'
+                    'active' => [
+                        'auth/mydocument*',
+                        'auth/folder*'
+                    ],
+                    'can' => 'authenticate.folder.index'
                 ],
                 [
                     'text' => 'Otros Documentos',

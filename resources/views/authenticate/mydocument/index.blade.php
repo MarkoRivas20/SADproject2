@@ -4,10 +4,10 @@
 
 @section('content_header')
     <div class="d-flex justify-content-between">
-        <h1>Mis Documentos</h1>
+        <h1>{{$folder->name}}</h1>
         @can('authenticate.mydocument.create')
             
-        <a class="btn btn-secondary btn-sm mr-4" href="{{route('authenticate.mydocument.create')}}">Añadir documento</a>
+        <a class="btn btn-secondary btn-sm mr-4" href="{{route('authenticate.mydocument.create', $folder)}}">Añadir documento</a>
         @endcan
         
     </div>
@@ -19,6 +19,6 @@
             <strong>{{session('info')}}</strong>
         </div>
     @endif
-    @livewire('auth.my-documents-index')
+    @livewire('auth.my-documents-index', ['folder' => $folder])
 
 @stop

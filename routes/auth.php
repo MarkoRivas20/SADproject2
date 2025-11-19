@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\RoleController;
 use App\Http\Controllers\Auth\UserController;
 use App\Http\Controllers\Auth\DocumentController;
 use App\Http\Controllers\Auth\MyDocumentController;
+use App\Http\Controllers\Auth\FolderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('', [HomeController::class,'index'])->name('authenticate.home');
@@ -30,7 +31,15 @@ Route::get('cdp/{cdp}/disable', [CdpController::class,'disable'])->name('authent
 Route::post('cdp/{cdp}/upload', [CdpController::class, 'upload'])->name('authenticate.cdp.upload');
 Route::resource('cdp', CdpController::class)->except('show','store','update','destroy')->names('authenticate.cdp');
 
-Route::resource('mydocument', MyDocumentController::class)->except('show','destroy')->names('authenticate.mydocument');
-Route::get('mydocument/{document}/disable', [MyDocumentController::class,'disable'])->name('authenticate.mydocument.disable');
+//Route::resource('mydocument', MyDocumentController::class)->except('show','destroy')->names('authenticate.mydocument');
+Route::get('mydocument/{folder}', [MyDocumentController::class,'index'])->name('authenticate.mydocument.index');
+Route::get('mydocument/{folder}/create', [MyDocumentController::class,'create'])->name('authenticate.mydocument.create');
+Route::post('mydocument/store', [MyDocumentController::class,'store'])->name('authenticate.mydocument.store');
+Route::get('mydocument/{folder}/{mydocument}/edit', [MyDocumentController::class,'edit'])->name('authenticate.mydocument.edit');
+Route::put('mydocument/{mydocument}/update', [MyDocumentController::class,'update'])->name('authenticate.mydocument.update');
+Route::get('mydocument/{folder}/{mydocument}/disable', [MyDocumentController::class,'disable'])->name('authenticate.mydocument.disable');
 
 Route::get('document', [DocumentController::class,'index'])->name('authenticate.document.index');
+
+Route::get('folder/{folder}/disable', [FolderController::class,'disable'])->name('authenticate.folder.disable');
+Route::resource('folder', FolderController::class)->except('show','destroy')->names('authenticate.folder');

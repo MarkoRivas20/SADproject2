@@ -73,5 +73,9 @@ class User extends Authenticatable
         return $this->belongsToMany(Document::class);
     }
 
+    public function folders(){
+        return $this->belongsToMany(Folder::class);
+    }
+
 
 }

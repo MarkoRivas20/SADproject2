@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use App\Models\Folder;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -20,26 +21,30 @@ class MyDocumentController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Folder $folder)
     {
-        return view('authenticate.mydocument.index');
+        if ($folder->user_id != auth()->id()) {
+            return abort(403);
+        }
+        return view('authenticate.mydocument.index', compact('folder'));
     }
 
-    public function create()
+    public function create(Folder $folder)
     {
         $users = User::all();
-        return view('authenticate.mydocument.create', compact('users'));
+        return view('authenticate.mydocument.create', compact('users', 'folder'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'document'=>"required",
-            'document.*'=>"required|file|mimes:jpeg,png,jpg,pdf,doc,docx,xls,xlsx",
+            'document'=>"required|file|mimes:jpeg,png,jpg,pdf,doc,docx,xls,xlsx|max:12288",
+            'document.*'=>"required|file|mimes:jpeg,png,jpg,pdf,doc,docx,xls,xlsx|max:12288",
         ],[
             'required' => 'El campo es obligatorio.',
-            'mimes' => 'Deben ser solo archivos con formato: jpeg, png, jpg, pdf, doc, docx, xls, xlsx.'
-        ]);
+            'mimes' => 'Deben ser solo archivos con formato: jpeg, png, jpg, pdf, doc, docx, xls, xlsx.',
+            'max' => 'El archivo debe pesar 12MB como máximo.'
+	]);
 
         if ($request->hasFile('document')) {
             //$document = Document::create($request->all());
@@ -47,6 +52,7 @@ class MyDocumentController extends Controller
             $document = new Document();
             $document->name =$request->name;
             $document->user_id = auth()->id();
+            $document->folder_id = $request->folder_id;
             $document->save();
 
             $url = Storage::put('/documents', $request->file('document'));
@@ -66,13 +72,22 @@ class MyDocumentController extends Controller
         }
 
         
-        return redirect()->route('authenticate.mydocument.index')->with('info','el documento se agregó con éxito');
+        return redirect()->route('authenticate.mydocument.index', $request->folder_id)->with('info','el documento se agregó con éxito');
     }
 
-    public function edit(Document $mydocument)
+    public function edit(Folder $folder, Document $mydocument)
     {
+        if ($folder->user_id != auth()->id()) {
+            return abort(403);
+        }else if($mydocument->user_id != auth()->id()){
+            return abort(403);
+        }else if($mydocument->folder_id != $folder->id){
+            return abort(403);
+        }
+
         $users = User::all();
-        return view('authenticate.mydocument.edit', compact('mydocument','users'));
+        $folders = Folder::where('status', true)->pluck('name', 'id');
+        return view('authenticate.mydocument.edit', compact('mydocument','users','folder','folders'));
     }
 
     /**
@@ -81,22 +96,25 @@ class MyDocumentController extends Controller
     public function update(Request $request, Document $mydocument)
     {
 
+        $mydocument->folder_id = $request->folder_id;
+        $mydocument->update();
+
         $mydocument->users()->sync($request->users);
         
-        return redirect()->route('authenticate.mydocument.index')->with('info','El documento se actualizó con éxito');
+        return redirect()->route('authenticate.mydocument.index', $request->folder_id)->with('info','El documento se actualizó con éxito');
     }
 
 
-    public function disable(Document $document)
+    public function disable(Folder $folder, Document $mydocument)
     {
-        $document->status = false;
-        $document->update();
+        $mydocument->status = false;
+        $mydocument->update();
 
-        $document->audit()->create([
+        $mydocument->audit()->create([
             'user_id' => auth()->id(),
             'process' => "DELETE"
         ]);
 
-        return redirect()->route('authenticate.mydocument.index')->with('info','El Documento se eliminó con éxito');
+        return redirect()->route('authenticate.mydocument.index', $folder)->with('info','El Documento se eliminó con éxito');
     }
 }

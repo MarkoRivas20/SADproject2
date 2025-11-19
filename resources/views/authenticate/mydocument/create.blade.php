@@ -12,6 +12,10 @@
     <div class="card-body">
         {!! Form::open(['route' => 'authenticate.mydocument.store','files' => true]) !!}
 
+            <div class="d-none">
+                {!! Form::text('folder_id', $folder->id ) !!}
+            </div>
+
             <div class="form-group">
                 {!! Form::label('name', 'Nombre') !!}
                 {!! Form::text('name', null, ['class' => 'form-control', 'placeholder' => 'Ingrese el nombre del archivo']) !!}

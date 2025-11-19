@@ -195,6 +195,36 @@ class RoleSeeder extends Seeder
             'name' => 'authenticate.others',
             'description' => 'Ver label Otros'
         ])->syncRoles([$roleAdmin, $roleSubmanager]);
+
+        Permission::create([
+            'name' => 'authenticate.folder.index',
+            'description' => 'Ver mis Folder'
+        ])->syncRoles([$roleAdmin, $roleSubmanager]);
+
+        Permission::create([
+            'name' => 'authenticate.folder.create',
+            'description' => 'Agregar Folder'
+        ])->syncRoles([$roleAdmin, $roleSubmanager]);
+
+        Permission::create([
+            'name' => 'authenticate.folder.store',
+            'description' => 'Almacenar Folder'
+        ])->syncRoles([$roleAdmin, $roleSubmanager]);
+
+        Permission::create([
+            'name' => 'authenticate.folder.edit',
+            'description' => 'Editar Folder'
+        ])->syncRoles([$roleAdmin, $roleSubmanager]);
+
+        Permission::create([
+            'name' => 'authenticate.folder.update',
+            'description' => 'Actualizar Folder'
+        ])->syncRoles([$roleAdmin, $roleSubmanager]);
+
+        Permission::create([
+            'name' => 'authenticate.folder.disable',
+            'description' => 'Eliminar Folder'
+        ])->syncRoles([$roleAdmin, $roleSubmanager]);
         
     }
 }

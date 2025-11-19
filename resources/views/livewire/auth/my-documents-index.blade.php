@@ -14,20 +14,20 @@
             </thead>
 
             <tbody>
-                @foreach ($documents as $document)
+                @foreach ($documents as $mydocument)
                     <tr>
                         <td>
                             <div class="flex items-center gap-4">
-                                @if (str_contains($document->file->name, '.pdf'))
+                                @if (str_contains($mydocument->file->name, '.pdf'))
                                     <i class="fas fa-file-pdf text-danger"></i>
                                 @else
-                                    @if (str_contains($document->file->name, '.jpg') || str_contains($document->file->name, '.png') || str_contains($document->file->name, '.jpeg'))
+                                    @if (str_contains($mydocument->file->name, '.jpg') || str_contains($mydocument->file->name, '.png') || str_contains($mydocument->file->name, '.jpeg'))
                                         <i class="far fa-file-image "></i>
                                     @else
-                                        @if (str_contains($document->file->name, '.doc') || str_contains($document->file->name, '.docx'))
+                                        @if (str_contains($mydocument->file->name, '.doc') || str_contains($mydocument->file->name, '.docx'))
                                             <i class="fas fa-file-word text-primary"></i>
                                         @else
-                                            @if (str_contains($document->file->name, '.xls') || str_contains($document->file->name, '.xlsx'))
+                                            @if (str_contains($mydocument->file->name, '.xls') || str_contains($mydocument->file->name, '.xlsx'))
                                                 <i class="fas fa-file-excel text-success"></i>
                                             @else
                                                 <i class="fas fa-file-archive text-secondary"></i>
@@ -35,22 +35,23 @@
                                         @endif
                                     @endif 
                                 @endif
-                                <a href="{{url('/storage/'.$document->file->url)}}" target="_blank">
-                                    {{$document->name}}
+                                <a href="{{url('/storage/'.$mydocument->file->url)}}" target="_blank">
+                                    {{$mydocument->name}}
                                 </a>
                             </div>
                         </td>
-                        <td>{{$document->created_at}}</td>
-                        <td width="10px">
-                            @can('authenticate.mydocument.disable')
-                                <a class="btn btn-danger btn-sm" href="{{route('authenticate.mydocument.disable', $document)}}">Eliminar</a>
-                            @endcan
-                        </td>
+                        <td>{{$mydocument->created_at}}</td>
                         <td width="10px">
                             @can('authenticate.mydocument.edit')
-                                <a class="btn btn-warning btn-sm" href="{{route('authenticate.mydocument.edit', $document)}}">Compartir</a>
+                                <a class="btn btn-warning btn-sm" href="{{route('authenticate.mydocument.edit', [$folder,$mydocument])}}">Editar</a>
                             @endcan
                         </td>
+                        <td width="10px">
+                            @can('authenticate.mydocument.disable')
+                                <a class="btn btn-danger btn-sm" href="{{route('authenticate.mydocument.disable', [$folder,$mydocument])}}">Eliminar</a>
+                            @endcan
+                        </td>
+                        
                     </tr>
                 @endforeach
             </tbody>

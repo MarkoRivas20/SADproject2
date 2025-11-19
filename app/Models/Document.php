@@ -11,7 +11,9 @@ class Document extends Model
 
     protected $fillable = [
         'name',
-        'status'
+        'status',
+        'user_id',
+        'folder_id'
     ];
 
     public function file(){
@@ -28,5 +30,9 @@ class Document extends Model
 
     public function users(){
         return $this->belongsToMany(User::class);
+    }
+
+    public function folder(){
+        return $this->belongsTo(Folder::class);
     }
 }
