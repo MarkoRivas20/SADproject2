@@ -25,6 +25,14 @@
             <div class="form-group">
                 {!! Form::label('folder_id', 'Carpeta') !!}
                 {!! Form::select('folder_id', $folders, $folder->id, ['class' => 'form-control', 'placeholder' => 'Mover a...']) !!}
+                @error('folder_id')
+                    <span class="text-danger">{{$message}}</span>
+                @enderror
+            </div>
+
+            <div class="form-group d-flex justify-center">
+                {!! Form::checkbox('downloadable',$mydocument->downloadable,null,['class'=>'mr-1']) !!}
+                <b>Permitir Descarga</b>
             </div>
 
             <h5>Compartir con:</h5>

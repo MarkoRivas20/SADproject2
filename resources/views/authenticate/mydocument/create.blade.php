@@ -32,6 +32,11 @@
                     <span class="text-danger">{{$message}}</span>
                 @enderror
             </div>
+
+            <div id="download-pdf" class="form-group" style="display:none;">
+                {!! Form::checkbox('downloadable',true,null,['class'=>'mr-1']) !!}
+                <b>Permitir Descarga</b>
+            </div>
             <hr>
 
             <h5>Compartir con:</h5>
@@ -56,4 +61,32 @@
     </div>
 </div>
     
+@stop
+
+@section('js')
+    <script>
+        document.getElementById("document").addEventListener("change", function () {
+
+            const fileInput = this;
+            const file = fileInput.files[0]; 
+            const checkboxContainer = document.getElementById("download-pdf");
+            const downloadables = document.getElementsByName("downloadable");
+
+            if (!file) {
+                checkboxContainer.style.display = "none";
+                return;
+            }
+
+            const fileName = file.name.toLowerCase();
+            const isPDF = file.type === "application/pdf" || fileName.endsWith(".pdf");
+
+            if (isPDF) {
+                checkboxContainer.style.display = "block";
+            } else {
+                checkboxContainer.style.display = "none";
+                downloadables[0].checked  = false;
+            }
+
+        });
+    </script>
 @stop

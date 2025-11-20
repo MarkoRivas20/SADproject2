@@ -22,4 +22,22 @@ class DocumentController extends Controller
     {
         return view('authenticate.document.index');
     }
+
+    public function createAudit(Request $request){
+
+        $document = Document::find($request->id);
+
+        if($document){
+
+            $document->audit()->create([
+                    'user_id' => auth()->id(),
+                    'process' => "OPEN"
+                ]);
+    
+            return response()->json(['success' => true]);
+        }else{
+            return response()->json(['success' => false]);
+        }
+
+    }
 }

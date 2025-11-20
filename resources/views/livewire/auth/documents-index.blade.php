@@ -35,9 +35,31 @@
                                         @endif
                                     @endif 
                                 @endif
-                                <a href="{{url('/storage/'.$document->file->url)}}" target="_blank">
-                                    {{$document->name}}
-                                </a>
+
+                                @if (str_contains($document->file->name, '.pdf'))
+                                    
+
+                                    @if ($document->downloadable)
+                                        <a href="{{url('/storage/'.$document->file->url)}}" target="_blank">
+                                            {{$document->name}}
+                                        </a>
+                                    @else
+                                        @php
+                                            $file_name = explode("/", $document->file->url);
+                                        @endphp
+                                        <a style="cursor:pointer" class="btn-ver-pdf" 
+                                            data-pdf="{{url('/storage/'.$document->file->url)}}"
+                                            data-id="{{ $document->id }}"
+                                            data-toggle="modal"
+                                            data-target="#pdfModal">{{$document->name}}</a>
+                                    @endif
+                                    
+                                @else
+                                    <a href="{{url('/storage/'.$document->file->url)}}" target="_blank">
+                                        {{$document->name}}
+                                    </a>
+                                @endif
+
                             </div>
                         </td>
                         <td>{{$document->created_at}}</td>
@@ -46,5 +68,28 @@
                 @endforeach
             </tbody>
         </table>
+
+
+        <div class="modal fade" id="pdfModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document"> 
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vista del PDF</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                <span>&times;</span>
+                </button>
+            </div>
+
+            <div id="pdf-container" style="width: 100%; overflow: auto;display: flex;
+    justify-content: center;flex-direction: column;   
+    align-items: center;  background-color:rgb(61, 61, 61) !important; padding-top:1rem; padding-bottom:1rem">
+    
+</div>
+
+
+            </div>
+        </div>
+        </div>
     </div>
 </div>
+

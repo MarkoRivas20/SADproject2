@@ -40,6 +40,7 @@ class MyDocumentController extends Controller
         $request->validate([
             'document'=>"required|file|mimes:jpeg,png,jpg,pdf,doc,docx,xls,xlsx|max:12288",
             'document.*'=>"required|file|mimes:jpeg,png,jpg,pdf,doc,docx,xls,xlsx|max:12288",
+            'name' => "required"
         ],[
             'required' => 'El campo es obligatorio.',
             'mimes' => 'Deben ser solo archivos con formato: jpeg, png, jpg, pdf, doc, docx, xls, xlsx.',
@@ -53,6 +54,13 @@ class MyDocumentController extends Controller
             $document->name =$request->name;
             $document->user_id = auth()->id();
             $document->folder_id = $request->folder_id;
+
+            if ($request->downloadable) {
+                $document->downloadable = true;
+            }else{
+                $document->downloadable = false;
+            }
+
             $document->save();
 
             $url = Storage::put('/documents', $request->file('document'));
@@ -86,7 +94,7 @@ class MyDocumentController extends Controller
         }
 
         $users = User::all();
-        $folders = Folder::where('status', true)->pluck('name', 'id');
+        $folders = Folder::where('status', true)->where('user_id',auth()->id())->pluck('name', 'id');
         return view('authenticate.mydocument.edit', compact('mydocument','users','folder','folders'));
     }
 
@@ -95,8 +103,19 @@ class MyDocumentController extends Controller
      */
     public function update(Request $request, Document $mydocument)
     {
-
+        $request->validate([
+            'folder_id' => "required"
+        ],[
+            'required' => 'El campo es obligatorio.',
+	    ]);
         $mydocument->folder_id = $request->folder_id;
+
+        if ($request->downloadable!=null) {
+            $mydocument->downloadable = true;
+        }else{
+            $mydocument->downloadable = false;
+        }
+
         $mydocument->update();
 
         $mydocument->users()->sync($request->users);

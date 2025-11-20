@@ -12,6 +12,7 @@ class Document extends Model
     protected $fillable = [
         'name',
         'status',
+        'downloadable',
         'user_id',
         'folder_id'
     ];

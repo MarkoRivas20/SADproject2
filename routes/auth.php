@@ -40,6 +40,7 @@ Route::put('mydocument/{mydocument}/update', [MyDocumentController::class,'updat
 Route::get('mydocument/{folder}/{mydocument}/disable', [MyDocumentController::class,'disable'])->name('authenticate.mydocument.disable');
 
 Route::get('document', [DocumentController::class,'index'])->name('authenticate.document.index');
+Route::post('document/audit/create', [DocumentController::class, 'createAudit'])->name('authenticate.document.createAudit');
 
 Route::get('folder/{folder}/disable', [FolderController::class,'disable'])->name('authenticate.folder.disable');
 Route::resource('folder', FolderController::class)->except('show','destroy')->names('authenticate.folder');
